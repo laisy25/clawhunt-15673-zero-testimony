@@ -68,7 +68,7 @@ draft.
   converted to a camera ray via `screenToWorld`, and the nearest sphere hit is
   opened. The DOM labels and the canvas raycast call the same `inspect(id)`
   path, so neither is a dead-end fallback.
-- **World:** one room, 14×12 m; the central case is empty; the room contains a
+- **World:** one room, 18×12 m; the central case is empty; the room contains a
   wall clock, patrol board, access terminal, duty roster, key cabinet, safe,
   restoration bench, archive shelves, freight lift and procedural lamps.
 - **Art:** all geometry is PlayCanvas primitives; all textures are drawn by
