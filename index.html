@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>零点证词 / TESTIMONY AT ZERO</title>
+    <script type="module" crossorigin src="./assets/index-CMhhQpAt.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-COsyedF-.css">
+  </head>
+  <body>
+    <main id="stage">
+      <canvas id="game" aria-label="零点证词 PlayCanvas 3D 调查现场"></canvas>
+      <div id="vignette" aria-hidden="true"></div>
+      <div id="hotspot-labels" class="hotspot-labels" aria-label="调查物件"></div>
+
+      <header id="hud" class="hud is-hidden" aria-label="调查状态">
+        <div class="hud-brand">
+          <span class="eyebrow">FOG HARBOR CLOCK MUSEUM / 23:30</span>
+          <strong>零点证词</strong>
+        </div>
+        <div class="hud-stats">
+          <div class="stat">
+            <span>案卷</span>
+            <strong id="hud-evidence">0 / 8</strong>
+          </div>
+          <div class="stat">
+            <span>保险箱</span>
+            <strong id="hud-safe">未开启</strong>
+          </div>
+          <div class="stat">
+            <span>结论尝试</span>
+            <strong id="hud-attempts">0</strong>
+          </div>
+          <div class="stat">
+            <span>调查用时</span>
+            <strong id="hud-elapsed">00:00</strong>
+          </div>
+        </div>
+        <div class="hud-actions">
+          <button id="btn-casefile" class="btn btn-ghost" type="button">案卷</button>
+          <button id="btn-deduction" class="btn btn-primary" type="button" disabled>结论 0/8</button>
+        </div>
+      </header>
+
+      <div id="hint" class="hint is-hidden">拖动旋转视角 · 滚轮缩放 · 点击发光物件调查</div>
+
+      <section id="title-screen" class="screen title-screen" aria-labelledby="title-heading">
+        <div class="title-panel">
+          <p class="eyebrow">A PLAYCANVAS DEDUCTION STUDY</p>
+          <h1 id="title-heading"><span>零点</span>证词</h1>
+          <p class="title-en">TESTIMONY AT ZERO</p>
+          <p class="lede">
+            雾港钟表馆闭馆后的第三个小时，镇馆展品「零点钟」从密封展柜中消失。
+            四名当班人员都在馆内，证词彼此咬合。你是保险调查员：在 3D 现场找出八份材料，
+            锁定唯一的嫌疑人、地点、时间与手法。
+          </p>
+          <div class="case-facts" aria-label="案件规模">
+            <div><span>物证与记录</span><strong>8 份</strong></div>
+            <div><span>问询对象</span><strong>4 名</strong></div>
+            <div><span>可能答案</span><strong>256 种</strong></div>
+          </div>
+          <button id="btn-start" class="btn btn-primary btn-large" type="button">进入现场 <kbd>Enter</kbd></button>
+          <p class="fineprint">
+            虚构案件 · 全部素材与代码为本项目原创 · 单机离线运行 · 无真实人物或真实数据
+          </p>
+        </div>
+        <aside class="title-aside" aria-label="操作说明">
+          <p class="eyebrow">FIELD NOTES</p>
+          <dl>
+            <div><dt>拖动</dt><dd>旋转调查视角</dd></div>
+            <div><dt>滚轮</dt><dd>拉近 / 拉远</dd></div>
+            <div><dt>点击</dt><dd>调查发光物件或物件标签</dd></div>
+            <div><dt>密码</dt><dd>保险箱需要 4 位数字</dd></div>
+            <div><dt>结论</dt><dd>集齐 8 份材料后提交</dd></div>
+          </dl>
+          <p class="aside-note">难度：困难。线索之间有重复印证，但只有一条完整证据链。</p>
+        </aside>
+      </section>
+
+      <section id="evidence-modal" class="modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="evidence-title">
+        <div class="modal-card evidence-card">
+          <div class="modal-head">
+            <span id="evidence-kind" class="chip">物证</span>
+            <button id="btn-evidence-close" class="icon-btn" type="button" aria-label="关闭材料">×</button>
+          </div>
+          <h2 id="evidence-title"></h2>
+          <p id="evidence-short" class="evidence-short"></p>
+          <p id="evidence-body" class="evidence-body"></p>
+          <div class="modal-actions">
+            <span id="evidence-state" class="muted"></span>
+            <button id="btn-collect" class="btn btn-primary" type="button">收入案卷</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="safe-modal" class="modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="safe-title">
+        <div class="modal-card safe-card">
+          <div class="modal-head">
+            <span class="chip">4 位密码</span>
+            <button id="btn-safe-close" class="icon-btn" type="button" aria-label="关闭保险箱">×</button>
+          </div>
+          <h2 id="safe-title">墙内保险箱</h2>
+          <p class="evidence-short">黄铜转盘没有刻度，只有四个数字槽。巡检板上也许有提示。</p>
+          <div id="safe-display" class="safe-display" aria-live="polite">＿＿＿＿</div>
+          <div class="keypad" aria-label="数字键盘">
+            <button type="button" data-digit="1">1</button>
+            <button type="button" data-digit="2">2</button>
+            <button type="button" data-digit="3">3</button>
+            <button type="button" data-digit="4">4</button>
+            <button type="button" data-digit="5">5</button>
+            <button type="button" data-digit="6">6</button>
+            <button type="button" data-digit="7">7</button>
+            <button type="button" data-digit="8">8</button>
+            <button type="button" data-digit="9">9</button>
+            <button id="btn-safe-clear" type="button">清除</button>
+            <button type="button" data-digit="0">0</button>
+            <button id="btn-safe-enter" class="keypad-enter" type="button">确认</button>
+          </div>
+          <p id="safe-feedback" class="feedback" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section id="casefile-modal" class="modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="casefile-title">
+        <div class="modal-card wide-card">
+          <div class="modal-head">
+            <div>
+              <p class="eyebrow">EVIDENCE LEDGER</p>
+              <h2 id="casefile-title">案卷</h2>
+            </div>
+            <button id="btn-casefile-close" class="icon-btn" type="button" aria-label="关闭案卷">×</button>
+          </div>
+          <p class="evidence-short">已收集的材料会完整列出；未发现的物件仍留在现场。</p>
+          <div id="casefile-list" class="casefile-list"></div>
+        </div>
+      </section>
+
+      <section id="deduction-modal" class="modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="deduction-title">
+        <div class="modal-card deduction-card">
+          <div class="modal-head">
+            <div>
+              <p class="eyebrow">FINAL ACCUSATION</p>
+              <h2 id="deduction-title">提交结论</h2>
+            </div>
+            <button id="btn-deduction-close" class="icon-btn" type="button" aria-label="关闭结论表">×</button>
+          </div>
+          <div class="deduction-grid">
+            <div class="deduction-evidence">
+              <p class="eyebrow">EVIDENCE IN HAND</p>
+              <div id="deduction-evidence" class="deduction-evidence-list"></div>
+            </div>
+            <form id="deduction-form" class="deduction-form">
+              <p class="evidence-short">
+                把四项判断放在一起，只有一组能与全部材料同时成立。提交错误会计入尝试次数，但不会结束调查。
+              </p>
+              <label>
+                <span>嫌疑人</span>
+                <select id="ans-suspect" name="suspect" required></select>
+              </label>
+              <label>
+                <span>藏匿地点</span>
+                <select id="ans-location" name="location" required></select>
+              </label>
+              <label>
+                <span>时间</span>
+                <select id="ans-time" name="time" required></select>
+              </label>
+              <label>
+                <span>手法</span>
+                <select id="ans-method" name="method" required></select>
+              </label>
+              <button id="btn-accuse" class="btn btn-primary" type="submit">提交结论</button>
+              <p id="accusation-feedback" class="feedback" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="result-screen" class="screen result-screen is-hidden" aria-labelledby="result-title">
+        <div class="result-card">
+          <p class="eyebrow">CASE CLOSED</p>
+          <h2 id="result-title">证据链闭合</h2>
+          <p id="result-subtitle" class="lede"></p>
+          <div id="result-solution" class="result-solution"></div>
+          <ul id="result-reasoning" class="result-reasoning"></ul>
+          <div class="result-stats">
+            <div><span>案卷</span><strong id="result-evidence">8 / 8</strong></div>
+            <div><span>结论尝试</span><strong id="result-attempts">1</strong></div>
+            <div><span>保险箱</span><strong id="result-safe">已开启</strong></div>
+            <div><span>调查用时</span><strong id="result-time">00:00</strong></div>
+          </div>
+          <button id="btn-restart" class="btn btn-primary" type="button">重新调查 <kbd>Enter</kbd></button>
+        </div>
+      </section>
+
+      <div id="toast" class="toast is-hidden" aria-live="polite"></div>
+      <div id="loading" class="loading">正在装载 PlayCanvas 调查现场 <span>...</span></div>
+    </main>
+  </body>
+</html>
