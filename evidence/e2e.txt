@@ -1,0 +1,29 @@
+﻿{
+  "status": "PASS",
+  "steps": [
+    "title",
+    "start",
+    "orbit",
+    "collect",
+    "collect",
+    "collect",
+    "collect",
+    "collect",
+    "collect",
+    "collect",
+    "collect",
+    "casefileAndLabel",
+    "wrongConclusion",
+    "solved",
+    "restart"
+  ],
+  "screenshots": [
+    "01-title.png",
+    "02-gameplay.png",
+    "03-evidence.png",
+    "04-safe.png",
+    "05-casefile.png",
+    "06-deduction.png",
+    "07-result.png"
+  ]
+}

@@ -1,0 +1,9 @@
+﻿Windows: Microsoft Windows NT 10.0.26300.0
+Node: v24.14.0
+npm: 11.9.0
+PlayCanvas: 2.25.0 (package.json / package-lock.json)
+Vite: 8.4.6 (package.json / package-lock.json)
+playwright-core: 1.66.1 (package.json / package-lock.json)
+Chrome: 159.0.8154.113
+Timezone: Asia/Shanghai
+Headless test flags: --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist

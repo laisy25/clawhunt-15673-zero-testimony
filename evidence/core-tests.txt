@@ -1,0 +1,26 @@
+﻿
+> zero-testimony@0.1.0 test
+> node --test tests/core.test.mjs
+
+✔ the answer space is exactly 4 x 4 x 4 x 4 = 256 combinations (1.1935ms)
+✔ all eight evidence clues reduce the answer space to exactly one solution (1.034ms)
+✔ the safe is load-bearing: without it two suspects survive (0.4107ms)
+✔ the location clue is load-bearing: without access log four rooms survive (0.2362ms)
+✔ each evidence record has a title, kind, short summary, body and a predicate (0.2137ms)
+✔ every evidence id is unique and the safe code is the 22:10 patrol time (0.1277ms)
+✔ a wrong answer is recorded as a contradiction and the case stays open (0.3193ms)
+✔ the correct answer solves the case once all eight evidence items are held (0.153ms)
+✔ submission is refused until all eight evidence items are collected (0.1631ms)
+✔ collect is idempotent and unknown evidence is rejected (0.5939ms)
+✔ safe entry accepts exactly 2210 and can be retried after a wrong code (0.1712ms)
+✔ submission validates all four categories before recording an attempt (0.1925ms)
+✔ reset returns to title and clears every collected clue (0.1881ms)
+✔ the snapshot is a defensive copy of collected evidence (0.8174ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 150.9219

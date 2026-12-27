@@ -1,0 +1,77 @@
+﻿
+> zero-testimony@0.1.0 verify
+> npm test && npm run build && npm run test:e2e
+
+
+> zero-testimony@0.1.0 test
+> node --test tests/core.test.mjs
+
+✔ the answer space is exactly 4 x 4 x 4 x 4 = 256 combinations (1.3356ms)
+✔ all eight evidence clues reduce the answer space to exactly one solution (0.9742ms)
+✔ the safe is load-bearing: without it two suspects survive (0.3617ms)
+✔ the location clue is load-bearing: without access log four rooms survive (0.2939ms)
+✔ each evidence record has a title, kind, short summary, body and a predicate (0.1799ms)
+✔ every evidence id is unique and the safe code is the 22:10 patrol time (0.1429ms)
+✔ a wrong answer is recorded as a contradiction and the case stays open (0.3902ms)
+✔ the correct answer solves the case once all eight evidence items are held (0.1937ms)
+✔ submission is refused until all eight evidence items are collected (0.1718ms)
+✔ collect is idempotent and unknown evidence is rejected (0.5846ms)
+✔ safe entry accepts exactly 2210 and can be retried after a wrong code (0.194ms)
+✔ submission validates all four categories before recording an attempt (0.1935ms)
+✔ reset returns to title and clears every collected clue (0.1571ms)
+✔ the snapshot is a defensive copy of collected evidence (1.0876ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 160.7146
+
+> zero-testimony@0.1.0 build
+> vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 1435 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     9.92 kB │ gzip:   2.93 kB
+dist/assets/index-COsyedF-.css     14.60 kB │ gzip:   4.01 kB
+dist/assets/index-CMhhQpAt.js   2,142.01 kB │ gzip: 553.45 kB
+
+✓ built in 644ms
+
+> zero-testimony@0.1.0 test:e2e
+> node tests/e2e.test.mjs
+
+{
+  "status": "PASS",
+  "steps": [
+    "title",
+    "start",
+    "orbit",
+    "collect",
+    "collect",
+    "collect",
+    "collect",
+    "collect",
+    "collect",
+    "collect",
+    "collect",
+    "casefileAndLabel",
+    "wrongConclusion",
+    "solved",
+    "restart"
+  ],
+  "screenshots": [
+    "01-title.png",
+    "02-gameplay.png",
+    "03-evidence.png",
+    "04-safe.png",
+    "05-casefile.png",
+    "06-deduction.png",
+    "07-result.png"
+  ]
+}

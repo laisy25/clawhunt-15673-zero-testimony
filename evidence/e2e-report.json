@@ -1,0 +1,129 @@
+{
+  "status": "PASS",
+  "generatedAt": "2026-12-27T22:45:23.767Z",
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "viewport": "1280x800",
+  "base": "http://127.0.0.1:62259/",
+  "playcanvas": "2.25.0",
+  "deviceType": "webgl2",
+  "checks": [
+    "PlayCanvas 2.25.0 renders a WebGL canvas with 8 hotspots",
+    "title screen and HUD transitions",
+    "real mouse drag rotates the PlayCanvas camera",
+    "8 evidence items are opened by real canvas clicks on projected 3D hotspots",
+    "safe rejects 1111 and opens with 2210 from the patrol-board note",
+    "all 8 items collect into the casefile and enable the conclusion",
+    "casefile lists all 8 items; hotspot label reopens a collected item",
+    "wrong conclusion is recorded and keeps the case open",
+    "correct conclusion closes the case with the full reasoning",
+    "restart clears the case and returns to the title",
+    "zero external requests, page errors, console errors, HTTP errors"
+  ],
+  "steps": [
+    {
+      "name": "title",
+      "title": "零点证词",
+      "playcanvas": "2.25.0",
+      "deviceType": "webgl2",
+      "hotspots": 8
+    },
+    {
+      "name": "start",
+      "state": {
+        "mode": "investigating",
+        "collected": [],
+        "collectedCount": 0,
+        "totalEvidence": 8,
+        "safeUnlocked": false,
+        "attempts": 0,
+        "canAccuse": false,
+        "lastAnswer": null,
+        "feedback": null,
+        "elapsedMs": 1570
+      }
+    },
+    {
+      "name": "orbit",
+      "before": 0,
+      "after": -0.45000000000000007
+    },
+    {
+      "name": "collect",
+      "id": "clock",
+      "title": "停摆的挂钟",
+      "count": 1
+    },
+    {
+      "name": "collect",
+      "id": "patrol",
+      "title": "巡检板",
+      "count": 2
+    },
+    {
+      "name": "collect",
+      "id": "access",
+      "title": "门禁与货梯日志",
+      "count": 3
+    },
+    {
+      "name": "collect",
+      "id": "case",
+      "title": "展柜与封条",
+      "count": 4
+    },
+    {
+      "name": "collect",
+      "id": "key",
+      "title": "备用钥匙箱",
+      "count": 5
+    },
+    {
+      "name": "collect",
+      "id": "roster",
+      "title": "值班与电话记录",
+      "count": 6
+    },
+    {
+      "name": "collect",
+      "id": "safe",
+      "title": "保险箱与黄铜印章",
+      "count": 7
+    },
+    {
+      "name": "collect",
+      "id": "bench",
+      "title": "修复台日志",
+      "count": 8
+    },
+    {
+      "name": "casefileAndLabel",
+      "caseItems": 8
+    },
+    {
+      "name": "wrongConclusion",
+      "attempts": 1
+    },
+    {
+      "name": "solved",
+      "answer": {
+        "suspect": "conservator",
+        "location": "workshop",
+        "time": "2240",
+        "method": "seal"
+      },
+      "attempts": 2,
+      "evidence": 8
+    },
+    {
+      "name": "restart",
+      "mode": "title"
+    }
+  ],
+  "diagnostics": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "blockedRequests": [],
+    "failedRequests": [],
+    "badResponses": []
+  }
+}
